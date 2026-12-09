@@ -1,4 +1,4 @@
-class fsnode:
+class FSNode:
     def __init__(self, node_id, name, node_type, size=0, parent=None, target_path=None):
         self.node_id = node_id
 
