@@ -1,3 +1,7 @@
+node_dir = "dir"
+node_file = "file"
+node_symlink = "symlink"
+
 class FSNode:
     def __init__(self, node_id, name, node_type, size=0, parent=None, target_path=None):
         self.node_id = node_id
@@ -8,6 +12,8 @@ class FSNode:
         self.parent = parent
         self.target_path = target_path
         self.is_deleted = False
+
+        self.bst = None
 
         def get_full_path(self):
             if self.parent is None:
