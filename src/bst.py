@@ -118,4 +118,4 @@ class FolderBST:
                 if curr.right is not None:
                     queue.append(curr.right)
 
-        return height2
+        return height
