@@ -20,6 +20,7 @@
 | ai_disclodsure.md | claude: cara membuat ai disclosure dengan table yang sesuai dengan contoh dari pdf | pemberian penjelasan dan contoh penggunaan file markdown | sudah sesuai | commit ai_disclosure.md | ai_disclosure.md pass |
 
 ### Zul Section
+
 | File / function | Tool dan prompt persis | Output AI | Kesalahan atau keterbatasan (input, expected vs. actual) | Perubahan kalian (commit subject) | Verifikasi |
 |---|---|---|---|---|---|
-| - | - | - | - | - | - |
+| perencanaan project sistem Virtual File Explorer | ChatGPT : "coba pahami dokumen tersebut dan berikan alur pengerjaannya" | AI menjelaskan alur pengerjaan Virtual File Explorer berbasis CLI, implementasi Hash Ta0ble, BST, B-Tree, Directed Graph, integrasi struktur data, implementasi command CLI, pengujian, contoh eksperimen | sudah sesuai | bikin bst.py, btree.py, hash_table.py, experiment_1.py  | memahami kembali rancangan yang diberikan dan melakukan pengujian implementasi dengan bantuan referensi pada website DSA buatan Pak Muhammad Ridho Kurniawan Pratama, S.Kom., M.T.I : https://dsa.ridhopratama.net/ |
