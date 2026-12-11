@@ -1,6 +1,5 @@
 MIN_ORDER = 3
 
-
 class BTreeEntry:
     def __init__(self, size, node_id, fs_node):
         self.key = (size, node_id)
@@ -18,7 +17,7 @@ class BTreeNode:
 class SizeBTree:
     def __init__(self, order=3):
         if order < MIN_ORDER:
-            raise ValueError(f"Order B-tree minimal {MIN_ORDER}")
+            raise ValueError(f"{MIN_ORDER}")
         self.order = order
         self.root = BTreeNode(leaf=True)
         self.visited_nodes = 0
@@ -163,27 +162,27 @@ class SizeBTree:
             key_count = len(node.entries)
 
             if key_count > max_keys:
-                problems.append(f"node kelebihan key ({key_count} > {max_keys})")
+                problems.append(f"({key_count} > {max_keys})")
             if node is not self.root and key_count < min_keys:
-                problems.append(f"node kekurangan key ({key_count} < {min_keys})")
+                problems.append(f"({key_count} < {min_keys})")
 
             if node.leaf:
                 leaf_depths.append(depth)
                 if len(node.children) != 0:
-                    problems.append("daun tidak boleh punya child")
+                    problems.append
             else:
                 if len(node.children) != key_count + 1:
-                    problems.append("jumlah child harus jumlah key + 1")
+                    problems.append
                 for child in node.children:
                     pending.append((child, depth + 1))
 
         if len(leaf_depths) > 0 and min(leaf_depths) != max(leaf_depths):
-            problems.append("semua daun harus berada pada kedalaman yang sama")
+            problems.append
 
         keys = [e.key for e in self.all_entries_in_order()]
         for i in range(1, len(keys)):
             if keys[i - 1] >= keys[i]:
-                problems.append("key tidak terurut menaik secara in-order")
+                problems.append
                 break
 
         return problems
