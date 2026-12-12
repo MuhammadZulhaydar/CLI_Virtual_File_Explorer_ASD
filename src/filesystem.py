@@ -156,10 +156,10 @@ class VirtualFileSystem:
             return f"error'{path}'"
 
         info = [
-            f"path    : {node.get_full_path()}",
-            f"node ID : {node.node_id}",
-            f"tipe    : {node.node_type}",
-            f"ukuran  : {node.size} B",
+            f"{node.get_full_path()}",
+            f"node{node.node_id}",
+            f"{node.node_type}",
+            f"{node.size} B",
         ]
         if node.node_type == NODE_SYMLINK:
             _, broken = self._resolve_symlink_target(node)
@@ -269,7 +269,7 @@ class VirtualFileSystem:
                 bst_size = len(node.bst.inorder())
                 edge_count = len(self.graph.get_outgoing(node.node_id, EDGE_CONTAINS))
                 if bst_size != edge_count:
-                    problems.append(f"{where}: BST berisi {bst_size} item, graph {edge_count} edge")
+                    problems.append(f"{where}: {bst_size} {edge_count}")
 
             if node.parent is not None:
                 if node.parent.bst.search(node.name) is not node:
