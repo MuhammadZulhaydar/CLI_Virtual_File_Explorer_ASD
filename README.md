@@ -55,9 +55,9 @@ File notebook ada di folder `Notebooks/`, tinggal buka lalu jalankan **Run All**
 - `help`: daftar perintah
 - `exit`: keluar dari program
 
-## Hasil Eksperimen (1.000 file, seed 2026)
+## Hasil Eksperimen (1.000 file, demgan seed 2026)
 
-BST (insert terurut vs acak):
+BST (insert terurut VS acak):
 - Terurut: tinggi `1000`, node dikunjungi `499501`
 - Acak: tinggi `22`, node dikunjungi `10763`
 
@@ -73,4 +73,4 @@ B-Tree (`find 20000..40000`, ukuran acak `1..100000`, ketemu `187` file):
 
 ## Lainnya
 
-Laporan ada di folder `Report/` dan catatan penggunaan AI ada di `AI_DISCLOSURE.md`.
+Laporan ada di folder `Report Final Project SDA.pdf` dan catatan penggunaan AI ada di `AI_DISCLOSURE.md`.
