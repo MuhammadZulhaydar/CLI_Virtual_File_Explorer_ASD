@@ -2,87 +2,77 @@
 
 Repo ini adalah publikasi dari tugas studi kasus CLI Virtual File Explorer mata kuliah Algoritma dan Struktur Data.
 
-Simulasi file system di memori lewat terminal. Empat struktur datanya ditulis manual: **Hash Table**, **BST**, **B-Tree**, dan **Directed Graph**.
+Program ini simulasi file system in-memory berbasis CLI dengan empat struktur data buatan sendiri: Hash Table, BST, B-Tree, dan Directed Graph.
 
 ## Struktur Folder
 
 ```text
-CLI_Virtual_File_Explorer_ASD/
-├── src/
-│   ├── bst.py              # FolderBST (isi folder terurut berdasarkan nama)
-│   ├── btree.py            # SizeBTree (pencarian rentang ukuran file)
-│   ├── class_node.py       # FSNode (dir, file, symlink)
-│   ├── filesystem.py       # Integrasi operasi file system
-│   ├── graph.py            # Relasi folder & symlink + deteksi cycle
-│   ├── hash_table.py       # Lookup path absolut
-│   └── main.py             # Entry point CLI
-├── Experiments/
-│   ├── experiment_bst.py
-│   └── experiment_btree.py
-├── Notebooks/
-│   ├── experiment_bst.ipynb
-│   └── experiment_btree.ipynb
-├── Report/
-├── AI_DISCLOSURE.md
-└── README.md
+src/
+├── class_node.py   # node dir, file, symlink
+├── hash_table.py   # lookup path
+├── bst.py          # isi folder (urut nama)
+├── btree.py        # indeks ukuran file
+├── graph.py        # relasi folder & symlink
+├── filesystem.py   # logika utama VFS
+└── main.py         # CLI
+
+Experiments/        # skrip eksperimen BST & B-Tree
+Notebooks/          # notebook + grafik hasil
+Report/             # laporan PDF
+AI_DISCLOSURE.md
+README.md
 ```
 
 ## Cara Menjalankan
 
-CLI dan skrip eksperimen cuma memakai library bawaan Python (`matplotlib` hanya perlu kalau mau menampilkan grafik di notebook).
+Program utama dan eksperimen cuma pakai Python bawaan. Library `matplotlib` hanya perlu diinstal kalau mau menampilkan grafik di notebook.
 
 ```bash
-python src/main.py                   # default B-Tree order 16
-python src/main.py --btree-order 32  # ganti order (minimal 3)
-python src/main.py --verify          # cek konsistensi tiap selesai perintah
+python src/main.py
+python src/main.py --btree-order 32
+python src/main.py --verify
 ```
 
-Menjalankan eksperimen:
+Jalankan eksperimen:
 
 ```bash
 python Experiments/experiment_bst.py
 python Experiments/experiment_btree.py
 ```
 
-Versi dengan grafik bisa dibuka di `Notebooks/experiment_bst.ipynb` dan `Notebooks/experiment_btree.ipynb` lalu jalankan **Run All**.
+File notebook ada di folder `Notebooks/`, tinggal buka lalu jalankan **Run All**.
 
 ## Perintah CLI
 
-* `mkdir <name>` — buat folder baru
-* `touch <name> --size <n>` — buat file baru (byte)
-* `cd [path]` — pindah folder (default ke `/`)
-* `ls` — tampilkan isi folder secara terurut
-* `stat <path>` — lihat info node
-* `ln <target> <name>` — buat symlink (`[BROKEN]` kalau target tidak ada/terhapus)
-* `tree [--follow-links]` — tampilkan pohon folder (deteksi cycle jika pakai `--follow-links`)
-* `find --size <min>..<max>` — cari file dalam rentang ukuran
-* `rm <name>` — hapus file, symlink, atau folder kosong
-* `check` — cek konsistensi antar struktur data
-* `help` / `exit` — daftar perintah / keluar
+- `mkdir <name>`: buat folder
+- `touch <name> --size <n>`: buat file berukuran `n` byte
+- `cd [path]`: pindah folder (tanpa argumen balik ke `/`)
+- `ls`: tampilkan isi folder terurut berdasarkan nama
+- `stat <path>`: lihat detail node
+- `ln <target> <name>`: buat symlink
+- `tree [--follow-links]`: tampilkan struktur folder dan deteksi cycle
+- `find --size <min>..<max>`: cari file berdasarkan rentang ukuran
+- `rm <name>`: hapus file, symlink, atau folder kosong
+- `check`: cek konsistensi antar struktur data
+- `help`: daftar perintah
+- `exit`: keluar dari program
 
-## Hasil Eksperimen (`seed = 2026`, 1.000 file)
+## Hasil Eksperimen (1.000 file, seed 2026)
 
-**BST (insert terurut vs acak)**
+BST (insert terurut vs acak):
+- Terurut: tinggi `1000`, node dikunjungi `499501`
+- Acak: tinggi `22`, node dikunjungi `10763`
 
-| Input | Tinggi | Node Dikunjungi |
-| :--- | :---: | :---: |
-| Terurut | 1000 | 499501 |
-| Acak | 22 | 10763 |
-
-**B-Tree (`find --size 20000..40000`, ukuran acak `1..100000`)**
-
-| Order | Ditemukan | Node Dikunjungi |
-| :---: | :---: | :---: |
-| 3 | 187 | 153 |
-| 16 | 187 | 20 |
-| 128 | 187 | 4 |
-
-## Dokumentasi
-
-* Laporan: folder `Report/`
-* Penggunaan AI: `AI_DISCLOSURE.md`
+B-Tree (`find 20000..40000`, ukuran acak `1..100000`, ketemu `187` file):
+- Order `3`: `153` node dikunjungi
+- Order `16`: `20` node dikunjungi
+- Order `128`: `4` node dikunjungi
 
 ## Tim
 
-* Muhammad Zulhaydar Omar Rafiq
-* Zaidan Alfaiz Sofyan
+- Muhammad Zulhaydar Omar Rafiq
+- Zaidan Alfaiz Sofyan
+
+## Lainnya
+
+Laporan ada di folder `Report/` dan catatan penggunaan AI ada di `AI_DISCLOSURE.md`.
