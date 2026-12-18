@@ -7,31 +7,29 @@ Program ini simulasi file system in-memory berbasis CLI dengan empat struktur da
 ## Struktur Folder
 
 ```text
+Notebooks/                  
+├── experiment_bst.ipynb    # notebook + grafik hasil
+└── experiment_btree.ipynb  # notebook + grafik hasil
 src/
-├── class_node.py   # node dir, file, symlink
-├── hash_table.py   # lookup path
-├── bst.py          # isi folder (urut nama)
-├── btree.py        # indeks ukuran file
-├── graph.py        # relasi folder & symlink
-├── filesystem.py   # logika utama VFS
-└── main.py         # CLI
-
-Experiments/        # skrip eksperimen BST & B-Tree
-Notebooks/          # notebook + grafik hasil
-Report/             # laporan PDF
+├── bst.py                 # isi folder (urut nama)
+├── btree.py               # indeks ukuran file
+├── class_node.py          # node dir, file, symlink
+├── experiment_bst.py      # eksperimen BST 
+├── experiment_btree.py    # eksperimen B-Tree
+├── filesystem.py          # logika utama VFS
+├── graph.py               # relasi folder & symlink
+├── hash_table.py          # lookup path
+└── main.py                # CLI
 AI_DISCLOSURE.md
 README.md
+Report Final Project SDA.pdf
+
 ```
 
 ## Cara Menjalankan
 
 Program utama dan eksperimen cuma pakai Python bawaan. Library `matplotlib` hanya perlu diinstal kalau mau menampilkan grafik di notebook.
 
-```bash
-python src/main.py
-python src/main.py --btree-order 32
-python src/main.py --verify
-```
 
 Jalankan eksperimen:
 
